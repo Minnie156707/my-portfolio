@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的作品集</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Mrs+Saint+Delafield&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d12;--blue:#1740e0;--paper:#f1f0eb;--acc:#1740e0;--accent:#1740e0;--ink-soft:rgba(13,13,18,.45);--blue-lt:#fff;
+  --noise:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.1'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");--lo:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.14'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");--s4w:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 0C54 36 64 46 100 50C64 54 54 64 50 100C46 64 36 54 0 50C36 46 46 36 50 0Z' fill='%23fff'/></svg>");--s4b:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 0C54 36 64 46 100 50C64 54 54 64 50 100C46 64 36 54 0 50C36 46 46 36 50 0Z' fill='%231740e0'/></svg>");--s4k:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 0C54 36 64 46 100 50C64 54 54 64 50 100C46 64 36 54 0 50C36 46 46 36 50 0Z' fill='%230d0d12'/></svg>");--scw:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><polyline points='5,247 50,286 29,223 77,267 60,210 105,251 90,197 132,232 114,174 162,218 146,163 186,194 174,145 218,183 197,120 239,156 222,98 274,150 253,85 299,127 284,73 322,102 309,51 350,85 339,38 379,70 368,22' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>");--scb:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><polyline points='5,246 49,284 30,224 77,268 59,209 105,250 86,191 132,232 117,178 164,221 139,151 190,201 169,137 214,177 201,126 241,159 230,110 273,147 255,88 301,130 282,70 330,114 306,47 350,84 339,37 385,78 365,16' fill='none' stroke='%231740e0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --display:"Anton","Noto Sans TC",sans-serif;--serif:"Noto Serif TC",serif;--script:"Mrs Saint Delafield","Noto Serif TC",cursive;
+  --mono:"IBM Plex Mono","Noto Sans TC",monospace;--sans:"Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-snap-type:y proximity}
+body{font-family:var(--sans);font-weight:500;color:var(--ink);background:var(--blue);line-height:1.8}
+section{min-height:100vh;position:relative}
+.snap{scroll-snap-align:start}
+.sr{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px #fff}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.3vw,46px);line-height:1.15;letter-spacing:-.02em;margin-bottom:10px;color:var(--blue)}
+/* 小視窗卡片（Y2K 介面感） */
+.tx{position:relative;background:var(--noise),#fff;border:2px solid var(--acc);box-shadow:8px 8px 0 var(--acc);padding:calc(clamp(16px,2vw,28px) + 30px) clamp(16px,2vw,28px) clamp(16px,2vw,28px)}
+.tx::before{content:"_   □   ×";position:absolute;top:0;left:0;right:0;height:24px;background:var(--acc);color:#fff;font:500 12px/24px var(--mono);text-align:right;padding:0 10px;white-space:pre}
+.lbl,.when{display:block;width:fit-content;font:500 12px/1.7 var(--mono);color:var(--blue);border:1.5px solid var(--blue);border-radius:99px;padding:0 .8em;margin-bottom:8px;align-self:flex-start;letter-spacing:.08em}
+
+/* 圖片/影片：黑白底片感，滑過才還原 */
+.ph{position:relative;background:var(--noise),radial-gradient(rgba(23,64,224,.55) 1.6px,transparent 2.1px) 0 0/9px 9px,#fff;overflow:hidden;border:2px solid var(--acc);box-shadow:8px 8px 0 var(--acc)}
+.ph::after{content:attr(data-ph);position:absolute;inset:0;display:grid;place-items:center;font:500 12px var(--mono);color:var(--blue)}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:filter .5s}
+.ph img{filter:sepia(0.2) contrast(1.15)}
+.ph:hover img,.vc:hover video,.pc:hover .ph img{filter:none}
+
+/* 分頁欄 */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;gap:clamp(24px,7vw,96px);padding:12px 0 14px;
+  background:var(--noise),var(--paper);border-bottom:3px solid var(--blue);transform:translateY(-100%);transition:transform .5s}
+nav.on{transform:none}
+nav a{font:400 19px/1.6 var(--display);letter-spacing:.08em;text-decoration:none;color:var(--ink-soft);transition:.25s;padding:0 14px;border-radius:99px}
+nav a:hover{color:var(--blue)}
+nav a.cur{color:#fff;background:var(--blue)}
+#prog{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:var(--ink)}
+
+/* wireframe-1 */
+#hero{--acc:#0d0d12;position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;padding:0 6vw 12vh;overflow:hidden;background:var(--blue);transition:opacity .9s}
+#hero.gone{opacity:0;pointer-events:none}
+#site{display:none;opacity:0;transition:opacity .9s}
+#site.show{display:block}
+#site.vis{opacity:1}
+#hero .bg{position:absolute;inset:-3%;transition:transform .3s ease-out;
+  background:var(--s4w) 88% 14%/clamp(60px,9vw,130px) no-repeat,var(--s4w) 6% 70%/clamp(30px,4vw,60px) no-repeat,var(--s4w) 60% 46%/clamp(24px,3vw,44px) no-repeat,var(--scw) 100% 100%/min(70vw,820px) no-repeat,var(--noise),radial-gradient(circle at 20% 0,rgba(255,255,255,.14),transparent 50%),var(--blue)}
+#hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(5,15,100,.45) 2px,transparent 2.6px) 0 0/11px 11px;
+  -webkit-mask-image:linear-gradient(190deg,#000,transparent 50%);mask-image:linear-gradient(190deg,#000,transparent 50%)}
+#hero::before{content:"PORTFOLIO";position:absolute;z-index:1;left:5vw;top:6vh;font:400 clamp(80px,19vw,300px)/.85 var(--display);color:#fff;transform:scaleY(1.25);transform-origin:top left;letter-spacing:.01em}
+#hero::after{content:"selected work";position:absolute;z-index:1;left:12vw;top:calc(6vh + 15vw);font:400 clamp(60px,12vw,190px)/1 var(--script);color:#fff;transform:rotate(-6deg);text-shadow:0 0 1px #fff}
+.hero-photo{position:absolute;z-index:2;right:3vw;bottom:0;height:88vh;max-width:48vw;object-fit:contain;object-position:right bottom;pointer-events:none;animation:heroIn 1s cubic-bezier(.2,.8,.2,1) .3s backwards}
+@keyframes heroIn{from{opacity:0;transform:translateY(60px)}}
+@media(max-width:760px){.hero-photo{height:58vh;max-width:70vw;right:-4vw}}
+.hbtns{position:relative;z-index:2;display:flex;gap:16px}
+.btn{font:700 17px var(--sans);padding:12px 34px;border-radius:99px;border:2px solid var(--ink);cursor:pointer;white-space:nowrap;box-shadow:5px 5px 0 var(--ink)}
+#go{background:#fff;color:var(--blue);transition:transform .2s,background .2s,color .2s}
+#go:hover{transform:translate(-2px,-2px) scale(1.06);background:var(--ink);color:#fff}
+#run{position:absolute;z-index:3;background:var(--ink);color:#fff;font-family:var(--mono);box-shadow:5px 5px 0 #fff;transition:left .16s ease-out,top .16s ease-out}
+
+/* wireframe-2 */
+#about{display:grid;align-items:center;padding:110px 8vw 70px;overflow:hidden;
+  background:var(--s4b) 92% 10%/clamp(50px,7vw,100px) no-repeat,var(--s4b) 5% 12%/clamp(26px,3vw,44px) no-repeat,var(--scb) 100% 90%/min(44vw,560px) no-repeat,var(--noise),var(--lo),var(--paper)}
+#about::before{content:"ABOUT";position:absolute;left:-1vw;bottom:-2vw;font:400 21vw/1 var(--display);color:var(--blue);transform:scaleY(1.2);transform-origin:bottom left;z-index:0;pointer-events:none}
+.about{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;max-width:1000px;margin:auto;width:100%}
+.about .ph{aspect-ratio:1/1.1;border:8px solid #fff;outline:2px solid var(--acc)}
+.about .ph,.about .tx{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}
+.about .tx{transition-delay:.15s}
+#about.in .ph,#about.in .tx{opacity:1;transform:none}
+
+/* wireframe-3 */
+#exp{height:calc(100vh + 5 * 70vh)}
+.stick{position:sticky;top:0;height:100vh;padding:84px 6vw 28px;display:flex;flex-direction:column;gap:22px;overflow:hidden;
+  background:var(--s4b) 94% 94%/70px no-repeat,linear-gradient(90deg,transparent 4vw,rgba(23,64,224,.55) 4vw calc(4vw + 2px),transparent calc(4vw + 2px)),repeating-linear-gradient(transparent 0 31px,rgba(23,64,224,.22) 31px 32px),var(--noise),var(--lo),var(--paper)}
+.stick::before{content:"EXP";position:absolute;left:-1vw;bottom:-3vw;font:400 19vw/1 var(--display);color:var(--blue);transform:scaleY(1.2);transform-origin:bottom left;opacity:.9;pointer-events:none}
+.tl,.panel{position:relative;z-index:1}
+.tl{flex:none;margin:0 2%}
+.track{position:relative;height:64px}
+.axis{position:absolute;left:0;right:0;top:44px;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 10px)}
+.big{position:absolute;top:0;transform:translateX(-50%);text-align:center;font:900 22px/28px var(--serif);color:var(--blue);z-index:2}
+.big::after{content:"";display:block;width:24px;height:24px;margin:5px auto 0;background:var(--s4b) center/contain no-repeat}
+.seg{position:absolute;top:44px;height:6px;min-width:6px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:1}
+.seg.on{transform:none}
+.nd{position:absolute;top:40px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue);transform:scale(0);transition:transform .25s;z-index:4;pointer-events:none}
+.nd.on{transform:scale(1)} .nd.e.on{transition-delay:.4s}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.chip{font:500 13px var(--mono);padding:3px 16px;border-radius:99px;border:2px solid var(--blue);background:#fff;color:rgba(23,64,224,.55);cursor:pointer;transition:.2s}
+.chip.lit{color:var(--blue)} .chip.hov{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.act{background:var(--blue);color:#fff}
+.panel{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:0;align-items:stretch;max-width:1080px;width:100%;margin:0 auto;transition:opacity .25s,transform .25s}
+.panel.sw{opacity:0;transform:translateY(12px)}
+.panel>.tx{align-self:center;margin-left:24px;max-height:100%;overflow-y:auto;scrollbar-width:thin}
+#pText,#pDesc{white-space:pre-line}
+#pDesc{margin-top:.7em;font-size:15px;line-height:1.9}
+#pDesc:empty{display:none}
+@media(min-width:761px){.panel>.tx h2{white-space:nowrap}}
+
+/* ===== 工作經歷：自由排列的貼紙圖片區 ===== */
+.stagewrap{container-type:size;display:grid;place-items:center;min-height:0;min-width:0}
+.stage{position:relative;width:min(100cqw,calc(100cqh * var(--ar,1.23)));aspect-ratio:var(--ar,1.23)}
+.pic{position:absolute;z-index:var(--z,1);transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform .3s ease-out}
+.pic:hover{z-index:30}
+.pic-in{position:absolute;inset:0;cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.9,.3,1.25);
+  animation:rise2 .35s ease-out var(--d,0s) backwards}
+.pic-in img{display:block;width:100%;height:100%;object-fit:var(--fit,contain);opacity:0;transition:opacity .6s,transform .5s,filter .4s}
+.pic-in img.loaded{opacity:1}
+/* 滑過：放大、傾斜跟著游標，其餘圖片變黑白 */
+.pic:hover .pic-in{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.08)}
+.stage.classic{width:100%;height:100%;max-height:50vh;aspect-ratio:auto}
+.stage.classic>.ph{width:100%;height:100%;border:8px solid #fff;outline:2px solid var(--acc)}
+.stage.single .pic:hover .pic-in{transform:scale(1.03)}
+.stage:has(.pic:hover) .pic:not(:hover) .pic-in img{filter:grayscale(.9) brightness(.92)}
+@keyframes rise2{from{opacity:0;transform:translateY(10px)}}
+.when{margin-bottom:6px}
+
+/* wireframe-4：散落拼貼 */
+#w1{--acc:#0d0d12;min-height:100vh;padding:56px 0 8vw;overflow:hidden;
+  background:var(--s4w) 46% 6%/clamp(50px,7vw,110px) no-repeat,var(--s4w) 30% 88%/clamp(30px,4vw,56px) no-repeat,var(--scw) 52% 54%/min(44vw,560px) no-repeat,var(--noise),radial-gradient(circle at 80% 100%,rgba(255,255,255,.14),transparent 50%),var(--blue)}
+#w1::before{content:"WORKS";position:absolute;left:50%;top:26vw;transform:translate(-50%,-50%) scaleY(1.3);font:400 24vw/1 var(--display);color:#fff;opacity:.95;pointer-events:none;z-index:0;white-space:nowrap}
+.coll{position:relative;z-index:1;width:100%;aspect-ratio:801/660}
+.pc{position:absolute;transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .3s ease-out;z-index:1}
+.pc:hover{z-index:5}
+.pi{width:100%;height:auto;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.pi.tx{display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pi.ph img{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:contain;filter:none}
+.pi.ph.noimg{aspect-ratio:var(--ar)} .pi.ph.noimg img{display:none}
+.pi.ph{border:clamp(5px,.65vw,10px) solid #fff;outline:2px solid var(--acc)}
+.pc:hover .pi{transform:rotate(0) scale(1.07)}
+#w1 .pc:not(.seen) .pi{opacity:0}
+#w1 .pc.seen .pi{animation:fly 1.1s cubic-bezier(.2,.9,.25,1) var(--dl) backwards}
+@keyframes fly{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+.t1{left:2.7%;top:3%;width:42%;z-index:2} .p3{left:65.3%;top:2.3%;width:32.1%;z-index:1}
+.p2{left:2.7%;top:33%;width:32%;z-index:1} .p4{left:31%;top:23.5%;width:17.1%;z-index:3}
+.p5{left:48.4%;top:17.9%;width:16.5%;z-index:2} .t2{left:46.2%;top:67.7%;width:50.6%;z-index:2}
+.t1 .pi{min-height:13vw}
+@media(min-width:761px){.t1 h2{white-space:nowrap;font-size:clamp(20px,2.7vw,38px)}} .t2 .pi{min-height:24.5vw}
+.t2 .qrs{display:flex;justify-content:center;gap:10%;margin-top:1.2vw}
+.t2 .qrs figure{width:28%;text-align:center}
+.t2 .qr{aspect-ratio:1/1}
+.t2 .qr img{display:block;width:100%;height:100%;object-fit:contain}
+.t2 .qrs figcaption{margin-top:.5em;font-size:14px;line-height:1.5}
+@media(max-width:760px){.t2 .qrs figure{width:40%}}
+
+/* wireframe-5：影片牆 */
+#w2{--acc:#1740e0;--mq:#1740e0;padding:56px 0 5vw;min-height:100vh;overflow:hidden;
+  background:var(--s4b) 96% 52%/clamp(40px,5vw,70px) no-repeat,var(--noise),radial-gradient(rgba(23,64,224,.75) 2px,transparent 2.6px) 0 0/13px 13px,var(--ink)}
+.coll2{position:relative;width:100%;aspect-ratio:601/800}
+.coll2>*{position:absolute}
+.wt1,.wt2{left:2.5%;width:95.3%;min-height:13.3vw}
+.wt1{top:1.6%} .wt2{top:51.25%}
+.vc{display:flex;flex-direction:column;gap:1.3vw;cursor:pointer;transition:opacity .3s}
+.vc.v{width:22.7%} .vc.h{width:29.6%}
+.v1{left:2.5%;top:16%} .v2{left:26.7%;top:16%} .v3{left:50.9%;top:16%} .v4{left:75.1%;top:16%}
+.v1,.v2,.v3,.v4{transform:scale(.85);transform-origin:top center}
+.v5{left:2.5%;top:62.9%} .v6{left:67.4%;top:62.9%} .v7{left:31.3%;top:73.6%} .v8{left:67.4%;top:80.7%}
+.vc .ph{border:clamp(4px,.5vw,7px) solid #fff;outline:2px solid var(--acc);transition:transform .4s}
+.vc .ph video{position:relative;inset:auto;display:block;width:100%;height:auto;object-fit:cover;filter:none}
+.vc.v .ph video{aspect-ratio:9/16} .vc.h .ph video{aspect-ratio:16/9}
+.vc:hover .ph{transform:scale(1.03)}
+.vc figcaption.tx{font-size:clamp(12px,1vw,15px);padding:6px 12px;min-height:3.2vw;display:flex;align-items:center;box-shadow:5px 5px 0 var(--acc)}
+.vc figcaption.tx::before{display:none}
+.coll2:has(.vc:hover) .vc:not(:hover){opacity:.5}
+#w2 .rv:not(.seen){opacity:0}
+#w2 .rv.seen{animation:rise 1s cubic-bezier(.2,.8,.2,1) var(--dl,0s) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(110px) rotate(4deg) scale(.9)}}
+
+/* 區塊頂端的跑馬燈細條 */
+#exp::after,#w1::after,#w2::after{content:"★ PORTFOLIO ★ 作品集 ★ PORTFOLIO ★ 作品集 ★ PORTFOLIO ★ 作品集 ★ PORTFOLIO ★ 作品集 ★ PORTFOLIO ★ 作品集 ★ PORTFOLIO ★ 作品集 ★ PORTFOLIO ★ 作品集";
+  position:absolute;top:0;left:0;right:0;height:26px;overflow:hidden;white-space:nowrap;background:var(--mq,#0d0d12);color:#fff;font:500 12px/26px var(--mono);letter-spacing:.25em;z-index:6;pointer-events:none}
+
+@media(max-width:760px){
+  .about,.top{grid-template-columns:1fr} .panel{grid-template-columns:1fr;row-gap:20px} .panel>.tx{margin-left:0}
+  .about .ph{max-width:300px} .panel{grid-template-rows:auto} .stagewrap{height:34vh} .stick{padding-top:78px;gap:12px}
+  #w1{padding-bottom:20px} .coll{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;aspect-ratio:auto;align-items:start}
+  .pc{position:static;width:auto;height:auto} .pc.t1,.pc.t2{grid-column:1/-1}
+  #w2 .coll2{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;align-items:start} .coll2>*{position:static;width:auto!important;transform:none!important} .wt1,.wt2{grid-column:1/-1;min-height:0} .vc.h{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+
+
+<!-- wireframe-1：背景1 + 按鈕1、按鈕2 -->
+<section id="hero">
+  <div class="bg" id="bg"></div>
+  <h1 class="sr">我的作品集</h1>
+  <img class="hero-photo" src="images/hero.png" alt="" onerror="this.remove()">   <!-- 去背照片（PNG，自行放入 images/hero.png） -->
+  <div class="hbtns"><button class="btn" id="go">進入作品集</button></div>   <!-- 按鈕1 -->
+  <button class="btn" id="run">先不要</button>                               <!-- 按鈕2：逃跑按鈕 -->
+</section>
+
+<div id="site">
+<nav id="nav">
+  <a href="#about" data-t="about">ABOUT ME</a>
+  <a href="#exp" data-t="exp">EXPERIENCES</a>
+  <a href="#w1" data-t="w1">WORKS</a>
+  <div id="prog"></div>
+</nav>
+
+
+<!-- wireframe-2：圖片1 + 文字 -->
+<section id="about" class="snap">
+  <div class="about">
+    <div class="ph" data-ph="images/me.jpg"><img src="images/me.jpg" alt="我的照片" onerror="this.remove()"></div>
+    <div class="tx">
+      <h2>陳曼妮</h2>
+      <p>目前就讀：政大資管系 三年級</p>
+      <p>畢業高中：師大附中</p>
+      <p style="margin-top:1em">個性：開朗樂觀、親和力強</p>
+      <p>興趣：跳舞唱歌、設計、剪輯</p>
+      <p>技能：製圖、剪輯、簡報動畫製作</p>
+      <p>軟體：Adobe Illustrator、Inshot、Capcut、PPT</p>
+    </div>
+  </div>
+</section>
+
+<!-- wireframe-3：時間軸 + 圖片 + 文字 -->
+<section id="exp">
+  <div class="stick">
+    <div class="tl"><div class="track" id="track"><div class="axis"></div></div><div class="chips" id="chips"></div></div>
+    <div class="panel" id="panel">
+      <div class="stagewrap"><div class="stage" id="stage"></div></div>
+      <div class="tx"><div class="when" id="pWhen"></div><h2 id="pTitle"></h2><p id="pText"></p><p id="pDesc"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- wireframe-4：文字 ×2、圖片 ×4 -->
+<section id="w1">
+  <div class="coll">
+    <div class="pc t1" data-d=".8" style="--r:-1deg;--dl:.1s;--fx:-60px;--fy:40px;--fr:0deg"><div class="pi tx"><div class="lbl">Adobe illustrator 製圖、ooopenlab 心理測驗</div><h2>擔任行銷部長 經營 IG </h2><p>帶領團員製作圖文、發行營隊宣傳心理測驗。只可惜我們的帳號在今年八月被 IG 誤判違規而被停用了，嘗試一切方法救帳號無效，一切累積的粉絲只好重新來過😭。</p></div></div>
+    <div class="pc p3" data-d=".6" style="--r:1.5deg;--dl:.2s;--fx:120%;--fy:-20%;--fr:6deg"><div class="pi ph" style="--ar:828/1101" data-ph="images/work-3.jpg"><img src="images/work-3.jpg" alt="作品三" onerror="this.parentNode.classList.add('noimg')"></div></div>
+    <div class="pc p2" data-d="1" style="--r:-1.5deg;--dl:0s;--fx:-120%;--fy:20%;--fr:-6deg"><div class="pi ph" style="--ar:828/1467" data-ph="images/work-2.jpg"><img src="images/work-2.jpg" alt="作品二" onerror="this.parentNode.classList.add('noimg')"></div></div>
+    <div class="pc p4" data-d="1.6" style="--r:-4deg;--dl:.55s;--fx:0;--fy:-180%;--fr:-70deg"><div class="pi ph" style="--ar:828/1792" data-ph="images/work-4.jpg"><img src="images/work-4.jpg" alt="作品四" onerror="this.parentNode.classList.add('noimg')"></div></div>
+    <div class="pc p5" data-d="1.3" style="--r:4deg;--dl:.7s;--fx:0;--fy:-180%;--fr:60deg"><div class="pi ph" style="--ar:1449/2576" data-ph="images/work-5.jpg"><img src="images/work-5.jpg" alt="作品五" onerror="this.parentNode.classList.add('noimg')"></div></div>
+    <div class="pc t2" data-d=".8" style="--r:1deg;--dl:.4s;--fx:60px;--fy:50px;--fr:0deg"><div class="pi tx">
+  
+  <h2>政大商院生涯大使 IG、FB</h2>
+  <p>＊IG 正好在交接給下一屆時被誤判停用，此 QRcode 為新創帳號。</p>
+  <div class="qrs">
+    <figure>
+      <div class="qr"><img src="images/qr-1.png" alt="QRcode 1" onerror="this.remove()"></div>
+      <figcaption>IG</figcaption>
+    </figure>
+    <figure>
+      <div class="qr"><img src="images/qr-2.png" alt="QRcode 2" onerror="this.remove()"></div>
+      <figcaption>FB</figcaption>
+    </figure>
+  </div>
+</div></div>
+  </div>
+</section>
+
+<!-- wireframe-5：文字 ×2、影片 ×4（滑過播放） -->
+<section id="w2">
+  <div class="coll2">
+    <div class="tx rv wt1"><h2>擔任行銷部長 製作 Reels</h2><p>以導演角色，畫分鏡表，帶領團員拍攝，並剪輯 Reels2 及 Reels4。</p><p>＊點擊影片開聲音，部分因檔案大小關係未放全片</p></div>
+    <figure class="vc rv v v1" tabindex="0" style="--dl:0.0s"><figcaption class="tx">Reels1</figcaption><div class="ph" data-ph="videos/v1.mp4"><video data-src="videos/v1.mp4" muted loop playsinline preload="metadata"></video></div></figure>
+    <figure class="vc rv v v2" tabindex="0" style="--dl:0.08s"><figcaption class="tx">Reels2</figcaption><div class="ph" data-ph="videos/v2.mp4"><video data-src="videos/v2.mp4" muted loop playsinline preload="metadata"></video></div></figure>
+    <figure class="vc rv v v3" tabindex="0" style="--dl:0.16s"><figcaption class="tx">Reels3</figcaption><div class="ph" data-ph="videos/v3.mp4"><video data-src="videos/v3.mp4" muted loop playsinline preload="metadata"></video></div></figure>
+    <figure class="vc rv v v4" tabindex="0" style="--dl:0.24s"><figcaption class="tx">Reels4</figcaption><div class="ph" data-ph="videos/v4.mp4"><video data-src="videos/v4.mp4" muted loop playsinline preload="metadata"></video></div></figure>
+    <div class="tx rv wt2"><h2>其他課程或個人剪輯</h2><p>＊點擊影片開聲音，因檔案大小關係未放全片</p></div>
+    <figure class="vc rv v v5" tabindex="0" style="--dl:0.0s"><figcaption class="tx">玩藝樹打工換宿回憶</figcaption><div class="ph" data-ph="videos/v5.mp4"><video data-src="videos/v5.mp4" muted loop playsinline preload="metadata"></video></div></figure>
+    <figure class="vc rv h v6" tabindex="0" style="--dl:0.08s"><figcaption class="tx">ETP 課程微電影</figcaption><div class="ph" data-ph="videos/v6.mp4"><video data-src="videos/v6.mp4" muted loop playsinline preload="metadata"></video></div></figure>
+    <figure class="vc rv h v7" tabindex="0" style="--dl:0.16s"><figcaption class="tx">高中地理探究：五分埔的興衰</figcaption><div class="ph" data-ph="videos/v7.mp4"><video data-src="videos/v7.mp4" muted loop playsinline preload="metadata"></video></div></figure>
+    <figure class="vc rv h v8" tabindex="0" style="--dl:0.24s"><figcaption class="tx">程式設計課程宣傳片</figcaption><div class="ph" data-ph="videos/v8.mp4"><video data-src="videos/v8.mp4" muted loop playsinline preload="metadata"></video></div></figure>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ===== 工作經歷資料：文字、圖片排列都在這裡改 =====
+   start / end 以「月」計：0=高三升大一的8月，1=大一9月，13=大二9月，25=大三9月
+   每份工作的 pics 是一組貼紙，每張圖的欄位：
+     src   圖片路徑（透明背景 PNG 或一般圖片皆可，圖片不會有任何外框或特效）
+     x, y  左上角位置，單位 % （相對於整塊圖片區）
+     w, h  寬高，單位 %
+     r     旋轉角度（度，預設 0）　　z  疊放順序（大的在上面）
+     fit   "contain"（預設，完整顯示不裁切）或 "cover"（填滿並裁切）　　ph  沒圖時顯示的提示字
+   若某份工作只想放一張圖（原本的相框版），把 pics 換成  img:"images/xxx.jpg"
+   ar：圖片區的寬高比（寬/高），整塊會依它自動縮放 */
+const JOBS=[
+ {name:"大戶屋內場員工",when:"高三升大一暑假・8月",start:0,end:1,text:"【毅力、抗壓力】",desc:"體驗到餐飲業的辛苦，需花費大量體力及腦力，訂單多的時候頭腦要清晰，動作也要快狠準。這份工作雖然辛苦但對我來說意義重大，因為是第一次進到職場工作，打開了我對職場的世界觀，是一次跨越式的成長。",ar:2.06,pics:[{src:"images/exp-1.png",x:0,y:0,w:100,h:100,r:0,z:1,ph:"橫向大圖 exp-1.png"}]},
+ {name:"聰明小玩家陪玩老師",when:"大一上學期 9月 ～ 大一下學期 5月",start:1,end:10,text:"【耐心、社交、多工處理能力】",desc:"能夠聽聽小孩天馬行空、很有創意的想法，對我來說也是一種開闊眼界。孩子總是帶著純真與炙熱，當初選擇這份工作除了因為喜歡小孩之外，也是期許自己保有這份真摯。當然也有比較皮的小孩，但這也訓練了我的耐心，也讓我反思該以什麼方式去跟孩子溝通，並去同理孩子可能在想什麼。工作內容除了陪孩子玩外，也要做接待客人、打掃、交帳等行政工作，訓練了我的多工處理能力。",ar:2.06,pics:[{src:"images/exp-2.png",x:0,y:0,w:100,h:100,r:0,z:1,ph:"橫向大圖 exp-2.png"}]},
+ {name:"國中英文家教",when:"大一下學期 2月 ～ 大二下學期 5月",start:6,end:21,text:"【設計思維、耐心、自我覺察的提升】",desc:"換成以學生的角度去思考，評估他的程度及個性去設計教學方式，我使用 Kahoot 搭配教學以提升學生對於英文的興趣。學生會因為答錯或回答不出來覺得尷尬，我以鼓勵式的教學讓他知道不懂沒關係，本來就是因為不會才需要學。課後我也會反思自己這次上課有沒有哪裡是可以做得更好的，提升我的耐心及問題解決能力。起初學生的成績起伏不定讓我很挫折，將所有責任歸咎於自己，但我嘗試跳脫自責情緒看看全局之後，了解到我需要將課題分離，我只要知道自己有盡力教學就好，學生的成績除了受家教的因素之外，還有很多組成因素，並不需要將全部結果壓在自己身上。",ar:2.06,pics:[{src:"images/exp-3.png",x:0,y:0,w:100,h:100,r:0,z:1,ph:"橫向大圖 exp-3.png"}]},
+ {name:"政大商院生涯大使 CCA",when:"大一下學期 4月 ～ 大三",start:8,end:25,text:"【團隊合作、企劃設計行銷、製圖剪片、隊輔主持、演講表演】",desc:"- 第十屆上學期 行銷部長\n- 第十屆下學期 企劃部員\n- 舉辦水岸商人體驗營、商院包種茶節、菁英種子營\n\n擔任第十屆商院生涯大使（CCA），隸屬於政大商學院，由 15 人組成的緊密組織，我們對內負責職涯講座及舉辦商院大型活動，對外負責向高中生宣傳政大商學院。\n\n在 2025 政大水岸商人體驗營中，一個人需身兼活動主持人、隊輔、晚會表演者。籌備期間以內訓課程學習 Adobe illustrator 製圖、企劃書格式、精美 PPT 動畫製作，並從零開始撰寫活動故事、設計遊戲，再到製作簡報、寫主持講稿、背稿，練習各種表演，最後在營隊中呈現。\n\n大二上我擔任行銷部長，負責經營 CCA 的 IG、FB、Threads，帶領部員製作貼文圖文、拍攝 Reels、營隊宣傳心理測驗。這個經歷讓我學習該如何做一名領導者，如何帶領部員找到設計方向，如何整合大家的想法，及如何凝聚團隊的心。\n\n在學期間我們也會輪流到高中進行宣講，給予我更多上台機會訓練自己的台風及臨場反應能力。",ar:2.06,pics:[{src:"images/exp-4.png",x:0,y:0,w:100,h:100,r:0,z:1,ph:"橫向大圖 exp-4.png"}]},
+ {name:"花蓮玩藝樹打工換宿",when:"大二升大三暑假・6/27–7/19",start:22.9,end:23.6,text:"【市集銷售、社交能力】【勇氣、真誠、獨立】",desc:"在玩藝樹打工換宿給我帶來言語難以形容的澎湃，玩藝術是一間樹皮工藝品工作室，我們的工作內容有鋸構樹、捶打樹皮、做樹皮手工藝、出隊帶旅遊團做 DIY 樹皮小夜燈，最後幾天還有幸參與到花蓮的豐年祭，去市集擺攤。市集擺攤是我最喜歡的部分，雖然累但也很有成就感，我們共擺了三天，除了賣老師做的樹皮工藝品，也帶客人做樹皮小夜燈 DIY。還有遇到外國客人，我主動地去搭話並帶他們體驗，訓練了我的勇氣。另外，也有遇到很多小朋友來體驗，這就到我的專業領域了，拿出當陪玩老師的經驗來帶孩子。\n\n在這趟旅程我認識了很多的人，了解每個人不同的觀點及他們在從事的事，讓我有眼界完全更上一層樓的感覺。而讓我最難忘的是，在這裡感受到好多人的真誠與熱情，也覺得這裡的人們都活得好有意義，讓我更加確信，我也想要活得這麼有意義，這是一場心靈及文化的洗禮，帶給我無限的感動。",ar:2.06,pics:[{src:"images/exp-5.png",x:0,y:0,w:100,h:100,r:0,z:1,ph:"橫向大圖 exp-5.png"}]}
+];
+const L=-4,H=32,N=JOBS.length,$=s=>document.querySelector(s),pct=m=>((m-L)/(H-L)*100)+"%";
+
+/* 時間軸：時間段與「開始／結束」兩端節點，只在 hover 或選中的工作經歷出現 */
+const track=$("#track"),chipBox=$("#chips"),segs=[],sds=[],eds=[],chips=[];
+let cur=-1,hov=-1;
+function render(){
+  const s=hov>=0?hov:cur;
+  [segs,sds,eds].forEach(a=>a.forEach((e,k)=>e.classList.toggle("on",k===s)));
+  chips.forEach((e,k)=>{e.classList.toggle("lit",k<=cur);e.classList.toggle("act",k===cur);e.classList.toggle("hov",k===hov)});
+}
+const mk=(cls,l,w)=>{const e=document.createElement("div");e.className=cls;e.style.left=l;if(w)e.style.width=w;track.appendChild(e);return e};
+JOBS.forEach((j,i)=>{
+  segs.push(mk("seg",pct(j.start),((j.end-j.start)/(H-L)*100)+"%"));
+  sds.push(mk("nd s",pct(j.start)));eds.push(mk("nd e",pct(j.end)));
+  const c=document.createElement("button");c.className="chip";c.textContent=j.name;chipBox.appendChild(c);chips.push(c);
+  c.onclick=()=>scrollToJob(i);
+  c.onpointerenter=c.onfocus=()=>{hov=i;render()};
+  c.onpointerleave=c.onblur=()=>{hov=-1;render()};
+});
+[["大一",1],["大二",13],["大三",25]].forEach(([t,m])=>{
+  const b=mk("big",pct(m));b.textContent=t;
+});
+
+/* 圖片預載：頁面一打開就把所有經歷的圖片載入並解碼，切換時直接重用，不必重新下載 */
+const IMGS=JOBS.map(j=>(j.pics||[]).map((p,k)=>{
+  const im=new Image();im.decoding="async";im.alt=j.name+" "+(k+1);im.src=p.src;
+  im.addEventListener("load",()=>{im.classList.add("loaded");im.decode&&im.decode().catch(()=>{})});
+  im.addEventListener("error",()=>{im._bad=true});
+  return im}));
+function buildStage(j){
+  const st=$("#stage");st.style.setProperty("--ar",j.ar||1.23);
+  st.classList.toggle("classic",!!j.img);st.classList.toggle("single",!!j.pics&&j.pics.length===1);
+  const ji=JOBS.indexOf(j);st.innerHTML="";
+  j.pics.forEach((p,k)=>{
+    const pic=document.createElement("div");pic.className="pic";pic.dataset.d=p.d??(p.z||1);
+    pic.style.cssText=`left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%;--z:${p.z||1}`;
+    const inn=document.createElement("div");inn.className="pic-in";inn.style.cssText=`--r:${p.r||0}deg;--d:${k*.05}s;--fit:${p.fit||"contain"}`;
+    const im=IMGS[ji][k];if(!im._bad)inn.appendChild(im);
+    pic.appendChild(inn);st.appendChild(pic);
+  });
+}
+/* 圖片區互動：整體視差 + 滑到的那張跟著游標 3D 傾斜 */
+const stg=$("#stage");
+stg.addEventListener("pointermove",e=>{
+  const r=stg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  stg.querySelectorAll(".pic").forEach(p=>{const d=+p.dataset.d*7;p.style.setProperty("--px",-x*d+"px");p.style.setProperty("--py",-y*d+"px")});
+  const h=e.target.closest(".pic");if(h){const b=h.getBoundingClientRect();
+    h.style.setProperty("--ry",((e.clientX-b.left)/b.width-.5)*16+"deg");h.style.setProperty("--rx",-((e.clientY-b.top)/b.height-.5)*16+"deg")}
+});
+stg.addEventListener("pointerleave",()=>stg.querySelectorAll(".pic").forEach(p=>{p.style.setProperty("--px","0px");p.style.setProperty("--py","0px")}));
+function show(i){
+  if(i===cur)return;cur=i;render();
+  const p=$("#panel");p.classList.add("sw");
+  setTimeout(()=>{
+    const j=JOBS[i];
+    $("#pWhen").textContent=j.when;$("#pTitle").textContent=j.name;$("#pText").textContent=j.text;$("#pDesc").textContent=j.desc||"";
+    buildStage(j);
+    p.classList.remove("sw");
+  },200);
+}
+const exp=$("#exp"),range=()=>exp.offsetHeight-innerHeight;
+function scrollToJob(i){scrollTo({top:exp.offsetTop+(i+.5)/N*range(),behavior:"smooth"})}
+
+/* 捲動：分頁欄、進度線、時間軸依序亮起 */
+let entered=false;
+const nav=$("#nav"),links=[...nav.querySelectorAll("a")],prog=$("#prog");
+const order=["about","exp","w1","w2"],map={about:"about",exp:"exp",w1:"w1",w2:"w1"};
+function onScroll(){
+  if(!entered)return;
+  const y=scrollY+innerHeight*.5;let at=null;
+  order.forEach(id=>{if(document.getElementById(id).offsetTop<=y)at=id});
+  nav.classList.toggle("on",!!at);
+  links.forEach(a=>a.classList.toggle("cur",!!at&&a.dataset.t===map[at]));
+  prog.style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+"%";
+  show(Math.max(0,Math.min(N-1,Math.floor((scrollY-exp.offsetTop)/range()*N))));
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+
+nav.addEventListener("click",e=>{
+  const a=e.target.closest("a");if(!a)return;e.preventDefault();
+  scrollTo({top:document.getElementById(a.dataset.t).offsetTop,behavior:"smooth"});
+});
+/* 按鈕1：首頁淡出、網站淡入；之後首頁不再出現 */
+$("#go").onclick=()=>{
+  if(entered)return;entered=true;
+  const site=$("#site");site.classList.add("show");scrollTo(0,0);
+  void site.offsetWidth;site.classList.add("vis");$("#hero").classList.add("gone");
+  onScroll();
+  setTimeout(()=>{$("#hero").style.display="none"},900);
+};
+
+/* 進場動畫：進入畫面加 .in，離開移除（回來再播一次） */
+const vcs=[...document.querySelectorAll(".vc")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  e.target.classList.toggle("in",e.isIntersecting);
+  if(e.target.id==="w2"&&!e.isIntersecting)vcs.forEach(c=>c.querySelector("video").pause());
+}),{threshold:.2});
+["about","w1","w2"].forEach(id=>io.observe(document.getElementById(id)));
+
+/* wireframe-4：滑鼠視差（每張圖層次不同） */
+const pcs=[...document.querySelectorAll(".pc")];
+const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("seen",e.isIntersecting)),{threshold:.12});
+pcs.forEach(p=>pio.observe(p));
+document.querySelectorAll("#w2 .rv").forEach(p=>pio.observe(p));
+$("#w1").addEventListener("pointermove",e=>{
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  pcs.forEach(p=>{const d=+p.dataset.d*30;p.style.setProperty("--px",-x*d+"px");p.style.setProperty("--py",-y*d+"px")});
+});
+
+/* wireframe-5：滑過播放；點擊 = 滑鼠切換聲音 / 觸控切換播放 */
+/* 影片延後載入：快捲到影片區（前方 600px）才開始讀取，避免一開始同時載入 8 支 */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;if(v.dataset.src){v.src=v.dataset.src;delete v.dataset.src}vio.unobserve(v)}),{rootMargin:"600px"});
+vcs.forEach(c=>vio.observe(c.querySelector("video")));
+vcs.forEach(c=>{
+  const v=c.querySelector("video");
+  c.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")v.play().catch(()=>{})});
+  c.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")v.pause()});
+  c.addEventListener("click",e=>{
+    if(e.pointerType==="mouse"){v.muted=!v.muted;v.play().catch(()=>{})}
+    else v.paused?v.play().catch(()=>{}):v.pause();
+  });
+  c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();v.paused?v.play().catch(()=>{}):v.pause()}});
+});
+
+/* ===== wireframe-1：逃跑按鈕 + 背景視差 ===== */
+const hero=$("#hero"),run=$("#run"),bg=$("#bg");
+let bx=0,by=0,flees=0;const R=130,M=60,SAY=["先不要","別追了","真的按不到","你好執著","好啦好啦"];
+function put(x,y){
+  const h=hero.getBoundingClientRect();
+  bx=x;by=y;run.style.left=(x-h.left-run.offsetWidth/2)+"px";run.style.top=(y-h.top-run.offsetHeight/2)+"px";
+}
+function place(){const g=$("#go").getBoundingClientRect();put(g.right+16+run.offsetWidth/2,g.top+g.height/2)}
+function flee(mx,my){
+  if(entered)return;
+  const d=Math.hypot(bx-mx,by-my);if(d>=R)return;
+  const W=innerWidth,Hh=innerHeight;
+  let ux=(bx-mx)/(d||1),uy=(by-my)/(d||1);if(!d){ux=1;uy=0}
+  let nx=Math.min(W-M,Math.max(M,bx+ux*(R+90))),ny=Math.min(Hh-M,Math.max(M,by+uy*(R+90)));
+  if(Math.hypot(nx-mx,ny-my)<R*1.2){          // 被逼到角落 → 瞬間跳到遠處
+    for(let k=0;k<30;k++){
+      const rx=M+Math.random()*(W-2*M),ry=M+Math.random()*(Hh-2*M);
+      if(Math.hypot(rx-mx,ry-my)>Math.min(W,Hh)*.45){nx=rx;ny=ry;break}
+    }
+  }
+  if(++flees%6===0)run.textContent=SAY[(flees/6)%SAY.length];
+  put(nx,ny);
+}
+addEventListener("pointermove",e=>{
+  if(entered)return;
+  flee(e.clientX,e.clientY);
+  if(scrollY<innerHeight)bg.style.transform=`translate(${(.5-e.clientX/innerWidth)*24}px,${(.5-e.clientY/innerHeight)*24}px)`;
+});
+addEventListener("pointerdown",e=>flee(e.clientX,e.clientY));
+run.addEventListener("focus",()=>{put(M+Math.random()*(innerWidth-2*M),M+Math.random()*(innerHeight-2*M));run.blur()});
+addEventListener("load",place);addEventListener("resize",place);
+</script>
+</body>
+</html>
